@@ -3,10 +3,10 @@ package main
 import (
 	"fmt"
 
-	"github.com/Yandex-Practicum/tracker/internal/actioninfo"
-	"github.com/Yandex-Practicum/tracker/internal/daysteps"
-	"github.com/Yandex-Practicum/tracker/internal/personaldata"
-	"github.com/Yandex-Practicum/tracker/internal/trainings"
+	"github.com/St-Ivanov/step_by_step_v2.0/internal/actioninfo"
+	"github.com/St-Ivanov/step_by_step_v2.0/internal/daysteps"
+	"github.com/St-Ivanov/step_by_step_v2.0/internal/personaldata"
+	"github.com/St-Ivanov/step_by_step_v2.0/internal/trainings"
 )
 
 func main() {

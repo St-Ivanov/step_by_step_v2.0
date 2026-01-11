@@ -1,7 +1,10 @@
 package spentenergy
 
 import (
+	"fmt"
 	"time"
+
+	"github.com/St-Ivanov/step_by_step_v2.0/internal/errors"
 )
 
 // Основные константы, необходимые для расчетов.
@@ -12,18 +15,48 @@ const (
 	walkingCaloriesCoefficient = 0.5  // коэффициент для расчета калорий при ходьбе.
 )
 
+func isValidData(steps int, weight, height float64, duration time.Duration) error {
+	if steps <= 0 {
+		return fmt.Errorf("%w Exactly the steps.", errors.ErrNegativeValue)
+	}
+	if weight <= 0 {
+		return fmt.Errorf("%w Exactly the weight.", errors.ErrNegativeValue)
+	}
+	if height <= 0 {
+		return fmt.Errorf("%w Exactly the height.", errors.ErrNegativeValue)
+	}
+	if duration <= 0 {
+		return fmt.Errorf("%w Exactly the time.", errors.ErrNegativeValue)
+	}
+	return nil
+}
+
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	err := isValidData(steps, weight, height, duration)
+	if err != nil {
+		return 0, err
+	}
+	averageSpeed := MeanSpeed(steps, height, duration)
+	return (weight * averageSpeed * duration.Minutes()) / minInH * walkingCaloriesCoefficient, nil
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
+	err := isValidData(steps, weight, height, duration)
+	if err != nil {
+		return 0, err
+	}
+	averageSpeed := MeanSpeed(steps, height, duration)
+	return (weight * averageSpeed * duration.Minutes()) / minInH, nil
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
-	// TODO: реализовать функцию
+	if duration <= 0 || steps <= 0 {
+		return 0
+	}
+	distance := Distance(steps, height)
+	return distance / duration.Hours()
 }
 
 func Distance(steps int, height float64) float64 {
-	// TODO: реализовать функцию
+	return height * stepLengthCoefficient * float64(steps) / mInKm
 }
